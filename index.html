@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recursia · See recursion think</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="progress"></div>
+  <nav>
+    <a href="#home" class="logo">recur<b>sia</b></a>
+    <div><a href="#idea">Idea</a><a href="#lab">Lab</a><a href="#why">Why it matters</a></div>
+  </nav>
+
+  <header id="home">
+    <div id="vanta"></div>
+    <div class="hero">
+      <p class="tag">An interactive recursion lab</p>
+      <h1 id="title">See recursion think.</h1>
+      <p class="sub">Watch every call branch out, wait on the stack and send its answer home.</p>
+      <a href="#lab" class="cta magnetic">Grow a tree →</a>
+    </div>
+  </header>
+
+  <section id="idea">
+    <h2 class="reveal">Three moves. That's all recursion does.</h2>
+    <div class="cards">
+      <article class="card"><span>01</span><h3>Split</h3><p>A problem calls a smaller copy of itself. A new branch grows.</p></article>
+      <article class="card"><span>02</span><h3>Stop</h3><p>The base case answers directly. Without it, the stack overflows.</p></article>
+      <article class="card"><span>03</span><h3>Return</h3><p>Answers travel back up and combine until the root is solved.</p></article>
+    </div>
+  </section>
+
+  <section id="lab">
+    <h2 class="reveal">The lab</h2>
+    <div class="glass controls reveal">
+      <label>Problem <select id="fn"></select></label>
+      <label><span id="nLabel">n</span> <input type="number" id="n"></label>
+      <label id="memoBox" class="switch"><input type="checkbox" id="memo"> Memoization</label>
+      <button id="back" title="Left arrow">⏮ Back</button>
+      <button id="play" class="primary" title="Space">▶ Play</button>
+      <button id="next" title="Right arrow">Next ⏭</button>
+      <label>Speed <input type="range" id="speed" min="1" max="10" value="4"></label>
+      <div class="meter"><i id="meter"></i></div>
+    </div>
+    <p id="say" aria-live="polite"></p>
+    <div class="workspace">
+      <div class="glass" id="box" data-lenis-prevent><svg id="tree"></svg></div>
+      <aside class="glass">
+        <h3>Call stack</h3>
+        <div id="stack"></div>
+        <p id="stats"></p>
+        <pre id="code"></pre>
+      </aside>
+    </div>
+  </section>
+
+  <section id="why">
+    <h2 class="reveal">Why memoization matters</h2>
+    <p class="reveal" id="whyText"></p>
+    <div class="glass compare">
+      <div><span>Plain recursion</span><div class="bar"><i id="barPlain"></i></div><b id="numPlain">0</b></div>
+      <div><span>With memo</span><div class="bar"><i id="barMemo"></i></div><b id="numMemo">0</b></div>
+    </div>
+  </section>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/DrawSVGPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
+
+  <script src="js/problems.js"></script>
+  <script src="js/recorder.js"></script>
+  <script src="js/tree.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
