@@ -88,10 +88,6 @@ Open `index.html` in your browser. No installation or build step is required.
 
 ---
 
-## 🤝 Acknowledgements
-
-Developed with help from an AI assistant (Claude).
-
 ## 👤 Author
 
 **Greeshma** — [@greeshma0204](https://github.com/greeshma0204)
